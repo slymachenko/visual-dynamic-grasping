@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "semseg"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pycomm3",
+    "pypylon",
+    "scipy",
+    "scikit-image",
+    "scikit-learn",
+    "matplotlib",
+    "opencv-python",
+    "spatialmath-python",
+    "roboticstoolbox-python",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = ["ipykernel", "ipywidgets"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
