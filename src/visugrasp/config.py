@@ -19,7 +19,9 @@ class ChessboardConfig:
 
 @dataclass(frozen=True)
 class CameraConfig:
-    exposure_us: int = 20000
+    exposure_us: float = 13000.0
+    width: int = 3088
+    height: int = 2064
     timeout_ms: int = 5000
 
 
