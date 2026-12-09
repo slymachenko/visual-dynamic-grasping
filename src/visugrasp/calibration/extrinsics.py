@@ -56,11 +56,11 @@ class ExtrinsicsCalibrator:
         self.chessboard = chessboard
 
     def undistort(self, bgr: np.ndarray):
-        """Returns (undistorted image, newK). alpha=1 keeps all pixels, as in the notebook."""
+        """Returns (undistorted image, newK)"""
         w, h = self.intr.image_size
         newK, _ = cv2.getOptimalNewCameraMatrix(
             self.intr.mtx, self.intr.dist, (w, h), 1, (w, h)
-        )
+        )  # alpha=1 keeps all pixels
         return cv2.undistort(bgr, self.intr.mtx, self.intr.dist, None, newK), newK
 
     def board_pose(self, undistorted: np.ndarray, newK: np.ndarray) -> np.ndarray:

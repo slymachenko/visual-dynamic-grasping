@@ -28,7 +28,8 @@ class CameraConfig:
 @dataclass(frozen=True)
 class SegmentationConfig:
     blur_sigma: float = 3.0
-    min_area: int = 1000  # [px]
+    closing_radius: int = 3  # [px]
+    max_hole_area: int = 2000  # [px]
 
 
 @dataclass(frozen=True)
