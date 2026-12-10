@@ -1,0 +1,11 @@
+numpy
+pycomm3
+pypylon
+scipy
+scikit-image
+scikit-learn
+matplotlib
+opencv-python
+spatialmath-python
+roboticstoolbox-python
+python-dotenv
