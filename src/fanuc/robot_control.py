@@ -3,7 +3,7 @@ import sys
 sys.path.append('./pycomm3/pycomm3')
 import math
 import time
-import FANUCethernetipDriver
+from . import FANUCethernetipDriver
 ## The mode of operation; 
 FANUCethernetipDriver.DEBUG = False
 
