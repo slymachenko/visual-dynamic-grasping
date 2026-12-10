@@ -29,6 +29,8 @@ class CameraConfig:
 class SegmentationConfig:
     blur_sigma: float = 3.0
     min_area: int = 1000  # [px]
+    closing_radius: int = 3  # [px]
+    max_hole_area: int = 2000  # [px]
 
 
 @dataclass(frozen=True)
@@ -41,8 +43,8 @@ class IcpConfig:
 @dataclass(frozen=True)
 class RobotConfig:
     ip: str | None = field(default_factory=lambda: os.getenv("FANUC_IP"))
-    fast_speed: float = 250.0  # [mm/s]
-    slow_speed: float = 50.0  # [mm/s]
+    fast_speed: int = 250  # [mm/s]
+    slow_speed: int = 50  # [mm/s]
     pose_base: tuple = (167, 0, 50, -180, 0, 0)  # [x, y, z mm, rx, ry, rz deg]
     approach_height: float = 50.0  # [mm] above grasp/place pose
     place_clearance: float = (
