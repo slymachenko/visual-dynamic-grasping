@@ -24,3 +24,6 @@ TOUCH_POINTS_PATH = (
 
 # Templates
 BACKGROUND_PATH = DATA_IMAGES_DIR / "bg.bmp"
+
+# Offline
+SCENES_DIR = DATA_IMAGES_DIR / "scenes"  # saved table images

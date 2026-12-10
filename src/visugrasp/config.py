@@ -28,8 +28,7 @@ class CameraConfig:
 @dataclass(frozen=True)
 class SegmentationConfig:
     blur_sigma: float = 3.0
-    closing_radius: int = 3  # [px]
-    max_hole_area: int = 2000  # [px]
+    min_area: int = 1000  # [px]
 
 
 @dataclass(frozen=True)
@@ -46,7 +45,12 @@ class RobotConfig:
     slow_speed: float = 50.0  # [mm/s]
     pose_base: tuple = (167, 0, 50, -180, 0, 0)  # [x, y, z mm, rx, ry, rz deg]
     approach_height: float = 50.0  # [mm] above grasp/place pose
-    place_clearance: float = 5.0  # [mm]
+    place_clearance: float = (
+        5.0  # [mm] objects are released this far above the slot surface
+    )
+    gripper_wait_s: float = (
+        0.5  # [s] pause after open/close so the gripper finishes moving
+    )
 
 
 @dataclass(frozen=True)
