@@ -57,8 +57,12 @@ class Perception:
         """
         height_mm = obj.height * 1000
         p = self.model.pixel_to_robot(pose.x, pose.y, height=height_mm)  # [mm]
-        # image direction of the template axis -> yaw in the robot frame
-        R_rc = self.model.extr.T_rc[:3, :3]
-        v = R_rc @ np.array([math.cos(pose.theta), math.sin(pose.theta), 0.0])
-        yaw = math.atan2(v[1], v[0])
+
+        if obj.symmetric:
+            yaw = 0.0
+        else:
+            # image direction of the template axis -> yaw in the robot frame
+            R_rc = self.model.extr.T_rc[:3, :3]
+            v = R_rc @ np.array([math.cos(pose.theta), math.sin(pose.theta), 0.0])
+            yaw = math.atan2(v[1], v[0])
         return SE3(p[0] / 1000, p[1] / 1000, (p[2] - height_mm) / 1000) * SE3.Rz(yaw)
