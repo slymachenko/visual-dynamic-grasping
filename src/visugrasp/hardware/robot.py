@@ -62,10 +62,12 @@ class Robot:
         self.driver.move_to_pose(se3_to_pose6(T_B_G), speed or self.cfg.fast_speed)
 
     def open_gripper(self) -> None:
+        sleep(self.cfg.gripper_wait_s)
         self.driver.gripper_open()
         sleep(self.cfg.gripper_wait_s)
 
     def close_gripper(self) -> None:
+        sleep(self.cfg.gripper_wait_s)
         self.driver.gripper_close()
         sleep(self.cfg.gripper_wait_s)
 
