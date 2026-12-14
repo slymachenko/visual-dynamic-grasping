@@ -43,15 +43,15 @@ class IcpConfig:
 @dataclass(frozen=True)
 class RobotConfig:
     ip: str | None = field(default_factory=lambda: os.getenv("FANUC_IP"))
-    fast_speed: int = 50  # [mm/s]
+    fast_speed: int = 250  # [mm/s]
     slow_speed: int = 50  # [mm/s]
     pose_base: tuple = (167, 0, 50, -180, 0, 0)  # [x, y, z mm, rx, ry, rz deg]
     approach_height: float = 50.0  # [mm] above grasp/place pose
     place_clearance: float = (
-        5.0  # [mm] objects are released this far above the slot surface
+        0.5  # [mm] objects are released this far above the slot surface
     )
     gripper_wait_s: float = (
-        0.5  # [s] pause after open/close so the gripper finishes moving
+        1.0  # [s] pause after open/close so the gripper finishes moving
     )
 
 
