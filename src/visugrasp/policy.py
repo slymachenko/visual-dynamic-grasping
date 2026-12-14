@@ -14,6 +14,8 @@ import logging
 import random
 from dataclasses import dataclass
 
+from spatialmath import SE3
+
 from visugrasp.hardware.robot import Robot
 from visugrasp.perception import DetectedObject, Perception
 
@@ -39,8 +41,13 @@ class StackingPolicy:
 
     def run_cycle(self) -> None:
         cylinders, rollers = self.detect()
+        logging.info(f"DETECTED {len(cylinders)} cylinders and {len(rollers)} rollers")
+        logging.info(f"STACKING NOW...")
         stacks = self.stack_all(cylinders, rollers)
+        logging.info(f"STACKED ALL")
+        logging.info(f"UNSTACKING NOW...")
         self.unstack_all(stacks)
+        logging.info(f"UNSTACKED ALL")
 
     def detect(self) -> tuple[list[DetectedObject], list[DetectedObject]]:
         self.robot.go_home()  # get the arm out of the camera view
@@ -64,9 +71,8 @@ class StackingPolicy:
         stacks = []
         for cylinder, roller in zip(cylinders, rollers):
             self.robot.pick(roller.obj.grasp_pose(roller.T_B_O))
-            self.robot.place(
-                cylinder.T_B_O * roller.obj.T_O_G
-            )  # lowered around the cylinder
+            roller_base = cylinder.T_B_O * SE3(0, 0, cylinder.obj.height)
+            self.robot.place(roller_base * roller.obj.T_O_G)
             stacks.append(Stack(cylinder, roller))
         return stacks
 
