@@ -53,7 +53,11 @@ if __name__ == "__main__":
         "--seed", type=int, default=None, help="seed for the random pairing"
     )
     args = parser.parse_args()
-    logging.basicConfig(
-        level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s"
+
+    logging.info(
+        "Starting run: offline=%s, cycles=%s, seed=%s",
+        args.offline,
+        args.cycles,
+        args.seed,
     )
     build_policy(Config(), args.offline, args.seed).run(args.cycles)
