@@ -20,6 +20,7 @@ from visugrasp.policy import StackingPolicy
 from visugrasp.vision.pose import PoseEstimator
 from visugrasp.vision.segmentation import BackgroundSegmenter
 from visugrasp.vision.templates import load_templates
+from visugrasp.logging import setup_logger
 
 
 def build_policy(cfg: Config, offline: bool, seed: int | None) -> StackingPolicy:
@@ -42,6 +43,7 @@ def build_policy(cfg: Config, offline: bool, seed: int | None) -> StackingPolicy
 
 
 if __name__ == "__main__":
+    setup_logger("run")
     parser = argparse.ArgumentParser()
     parser.add_argument("--offline", action="store_true")
     parser.add_argument(

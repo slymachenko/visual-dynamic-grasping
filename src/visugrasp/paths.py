@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 ROOT_DIR = Path(__file__).resolve().parents[2]
 load_dotenv(ROOT_DIR / ".env")
 
+LOGS_DIR = ROOT_DIR / "logs"
+
 # Data
 DATA_DIR = Path(os.getenv("DATA_DIR", ROOT_DIR / "data")).resolve()
 DATA_IMAGES_DIR = DATA_DIR / "images"  # <object>/*.bmp; bg.bmp

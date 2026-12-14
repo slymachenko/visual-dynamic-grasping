@@ -43,7 +43,7 @@ class IcpConfig:
 @dataclass(frozen=True)
 class RobotConfig:
     ip: str | None = field(default_factory=lambda: os.getenv("FANUC_IP"))
-    fast_speed: int = 250  # [mm/s]
+    fast_speed: int = 50  # [mm/s]
     slow_speed: int = 50  # [mm/s]
     pose_base: tuple = (167, 0, 50, -180, 0, 0)  # [x, y, z mm, rx, ry, rz deg]
     approach_height: float = 50.0  # [mm] above grasp/place pose
