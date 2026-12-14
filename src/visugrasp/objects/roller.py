@@ -16,6 +16,6 @@ class Roller(GraspableObject):
         displacement = (
             Roller.inner_radius + (Roller.outer_radius - Roller.inner_radius) / 2
         )
-        return SE3(0, displacement, self.height + 0.05) * SE3.RPY(
+        return SE3(0, displacement, self.height + self.tcp_offset) * SE3.RPY(
             -180, 0, 0, unit="deg"
         )

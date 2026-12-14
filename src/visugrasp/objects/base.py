@@ -8,6 +8,7 @@ from spatialmath import SE3
 class GraspableObject(ABC):
     name: str
     height: float = 0.0  # [m], object top above the table
+    tcp_offset: float = -0.01  # [m], tool center point 5 mm below object top
     symmetric: bool = (
         False  # True: rotation about z is meaningless, only position matters
     )

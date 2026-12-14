@@ -10,4 +10,6 @@ class Cylinder(GraspableObject):
 
     @property
     def T_O_G(self) -> SE3:
-        return SE3(0, 0, self.height + 0.05) * SE3.RPY(-180, 0, 0, unit="deg")
+        return SE3(0, 0, self.height + self.tcp_offset) * SE3.RPY(
+            -180, 0, 0, unit="deg"
+        )
